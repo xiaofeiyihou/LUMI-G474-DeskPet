@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081427">
+<link rel="icon" href="data:,">
+<title>LUMI · 桌面伙伴设置</title>
+<style>
+:root{color-scheme:dark;--ice:#56ebda;--sky:#8ebcff;--ink:#ecf5ff;--muted:#9baec7;--bord:#273c55;--card:#101f34}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 82% 2%,#15314e,transparent 50%),#081427;color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;min-height:100vh}
+main{max-width:940px;margin:auto;padding:32px 24px}
+header,footer,.row,.split{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding-bottom:22px;border-bottom:1px solid var(--bord)}
+.logo{font-size:21px;font-weight:850;letter-spacing:.18em;color:var(--ice)}
+.logo b{font-size:13px;letter-spacing:.03em;color:var(--muted);padding-left:12px}
+.tag{background:#14363f;color:var(--ice);font-size:12px;padding:6px 12px;border-radius:24px;font-weight:600}
+.tag:before{display:inline-block;width:6px;height:6px;background:var(--ice);border-radius:50%;content:"";margin-right:7px;vertical-align:2px}
+#gate{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:44px;margin:9vh auto}
+.art{text-align:center}
+svg{width:min(97%,330px);display:block;margin:auto;overflow:visible}
+#bot{animation:float 3.8s ease-in-out infinite;transform-origin:center}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){#bot{animation:none}}
+h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:.02em}h2{font-size:18px;margin-bottom:14px}
+small,p,footer,.aux{color:var(--muted);font-size:13px}
+p{margin:5px 0 18px}
+.panel{border:1px solid var(--bord);border-radius:20px;background:linear-gradient(133deg,#142641,#0e1c30);padding:24px;box-shadow:0 16px 56px #0002}
+#login{padding:32px}
+label{display:block;margin:14px 0 7px;font-size:13px;color:#c1d3e8}
+input,button,select{font:inherit;border:1px solid #37506b;border-radius:10px;background:#081529;color:inherit;width:100%;height:44px;padding:0 12px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ice);outline-offset:1px}
+input::placeholder{color:#7c94ae}
+#pin{font:600 26px/1.3 ui-monospace,monospace;height:58px;text-align:center;letter-spacing:.4em;padding-left:.85em}
+button{background:var(--ice);color:#07222b;border:0;font-weight:700;margin-top:20px;cursor:pointer}
+button:hover{filter:brightness(1.09)}
+button:disabled{opacity:.56;cursor:wait}
+button.alt{color:var(--sky);background:#1d3654}
+button.danger{background:transparent;color:#ffabae;font-size:13px;margin-top:10px;height:32px}
+#dashboard{margin:30px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.col{display:grid;gap:18px;min-width:0}
+.row>*{flex:1;min-width:0}
+.row>button{flex:0 0 auto;width:auto;margin:0}
+#summary{font:600 22px/1.4 ui-monospace,monospace;letter-spacing:.02em;margin-bottom:4px}
+#stats{color:var(--sky);font-size:13px}
+#netName{overflow-wrap:anywhere;color:var(--ice)}
+#feedback{position:fixed;z-index:2;bottom:32px;left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;padding:12px 22px;background:var(--ice);color:#082538;border-radius:12px;box-shadow:0 6px 20px #0005}
+#feedback.error{background:#ffb5b9;color:#380b22}
+details{margin:18px 0 0;border-top:1px solid var(--bord);padding-top:14px}
+summary{cursor:pointer;font-weight:650}
+footer{font-size:12px;padding-top:18px;border-top:1px solid var(--bord)}
+[hidden]{display:none!important}
+@media(max-width:720px){.grid,#gate{grid-template-columns:1fr}main{padding:18px 14px}#gate{gap:10px;margin:4vh auto}#login,.panel{padding:20px}svg{width:184px}.logo b{display:none}.tag{font-size:11px}.split{align-items:start;flex-direction:column;gap:3px}h1{font-size:24px}footer{align-items:start;flex-direction:column}}
+</style>
+<main>
+<header><div class="logo">◈ LUMI<b>桌面伙伴 / G474</b></div><span class="tag" id="badge">本地热点 · 设备设置</span></header>
+<section id="gate">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 320 300">
+<defs>
+<linearGradient id="shell" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#d9ecff"/><stop offset="1" stop-color="#799cd4"/></linearGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#183664"/><stop offset="1" stop-color="#040f23"/></linearGradient>
+<filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<g fill="none" stroke="#52d9eb"><circle cx="160" cy="140" r="135" stroke-opacity=".2" stroke-dasharray="3 7"/><ellipse cx="160" cy="262" rx="106" ry="16" opacity=".4"/><ellipse cx="160" cy="262" rx="76" ry="9" opacity=".5" stroke-width="3" filter="url(#glow)"/></g>
+<g id="bot">
+<path d="M198 214Q256 220 248 180Q244 166 260 166" fill="none" stroke="#92c6f5" stroke-linecap="round" stroke-width="12"/>
+<ellipse cx="160" cy="194" rx="52" ry="46" fill="url(#shell)"/>
+<g fill="url(#shell)"><ellipse cx="123" cy="231" rx="23" ry="13"/><ellipse cx="197" cy="231" rx="23" ry="13"/><path d="M75 113Q49 3 81 23L134 60H186L239 23Q271 3 245 113Z"/></g>
+<path fill="#6bd8f0" d="M82 89L79 40L122 72M238 89L241 40L198 72"/>
+<rect x="49" y="54" width="222" height="136" rx="64" fill="url(#shell)"/>
+<rect x="65" y="75" width="190" height="103" rx="49" fill="url(#glass)" stroke="#4e84b5" stroke-width="3"/>
+<path id="eyes" stroke="#54ffed" stroke-width="14" stroke-linecap="round" d="M116 114v22M204 114v22"/>
+<use href="#eyes" filter="url(#glow)"/>
+<path d="M146 139q7 12 14 1q7 11 14-1" fill="none" stroke="#8afbeb" stroke-width="4" stroke-linecap="round"/>
+<path d="M96 148h17M207 148h17" stroke="#ff93bd" stroke-width="5" stroke-linecap="round"/>
+<path fill="#15416d" d="M148 209l12-10 12 10-12 11z"/><path fill="#54ffed" d="M154 209l6-5 6 5-6 5z"/>
+</g>
+<path fill="#84fff8" d="M34 48l3 11 11 3-11 3-3 11-3-11-11-3 11-3zM279 191l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+</svg></div>
+<form class="panel" id="login">
+<h1>连接桌面伙伴</h1>
+<p>在设备的「电脑设置」页找到 6 位配对码。设置只在本地热点内传输。</p>
+<label for="pin">配对码</label><input id="pin" type="password" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" autocomplete="off" placeholder="••••••" required>
+<button>进入设置</button>
+</form></section>
+<section id="dashboard" hidden>
+<div class="split"><h1 id="greet">设备设置</h1><span id="stats"></span></div>
+<p>保存后可继续修改。完成时在设备上点「关闭热点」，它会自动连接已保存的网络。</p>
+<div class="grid"><div class="col">
+<form id="profile" class="panel">
+<h2>外观与显示</h2>
+<label for="name">伙伴名字 · 最多 12 个英文字符</label><input id="name" pattern="[ -~]{1,12}" maxlength="12" required>
+<div class="row"><div><label for="theme">发光颜色</label><select id="theme"><option value="0">极光青</option><option value="1">星云紫</option><option value="2">日落橙</option></select></div>
+<div><label for="rot">显示方向</label><select id="rot"><option value="4">重力感应</option><option value="0">竖屏 0°</option><option value="1">横屏 90°</option><option value="2">竖屏 180°</option><option value="3">横屏 270°</option></select></div></div>
+<div class="row"><div><label for="dim">空闲熄屏</label><select id="dim"><option value="0">常亮</option><option value="1">1 分钟</option><option value="5">5 分钟</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">60 分钟</option></select></div>
+<div><label for="mins">大兴天气更新</label><select id="mins"><option>15</option><option>30</option><option>60</option></select></div></div>
+<details><summary>传感器、罗盘与海拔</summary>
+<label for="mount">模块安装方向 · MPU 的 +Y 指向</label><select id="mount"><option value="0">屏幕上方</option><option value="1">屏幕右侧</option><option value="2">屏幕下方</option><option value="3">屏幕左侧</option></select>
+<label for="mag">磁力计相对 MPU 的坐标变换</label><select id="mag"></select>
+<label for="decl">磁偏角 / 方位修正（度，东正西负）</label>
+<input id="decl" type="number" min="-180" max="180" step="0.1" required>
+<small>调整安装方向后请重新调平。初次使用请在罗盘页完成磁场校准。</small>
+<label for="qnh">海平面气压（hPa）</label>
+<input type="number" inputmode="decimal" id="qnh" min="850" max="1100" step="0.01" placeholder="自动">
+<small id="altinfo"></small>
+<small>留空时优先使用两小时内获取的大兴海平面气压，缺少数据时采用 1013.25 hPa。可输入当地最新海平面气压，或在设备上按已知海拔校准。气压测高仅供参考。</small></details>
+<button>保存设备设置</button>
+</form></div>
+<div class="col">
+<form id="wifi" class="panel">
+<h2>无线网络</h2><p>已保存 <span id="netName"></span></p>
+<label for="ssid">2.4 GHz 网络名称</label><input id="ssid" maxlength="32" required autocomplete="off">
+<label for="password">新密码 · 开放网络留空</label>
+<div class="row"><input id="password" type="password" maxlength="63" minlength="8" autocomplete="new-password" placeholder="8–63 字节"><button type="button" class="alt" id="show">显示</button></div>
+<button>保存网络</button><button type="button" class="danger" id="forget">忘记已保存的网络</button>
+</form>
+<div class="panel"><h2>北京时间</h2><div id="summary"></div><small id="rtc"></small><button class="alt" id="sync">使用电脑时间校准</button></div>
+</div></div></section>
+<footer><span>LUMI · ST-12 / STM32G474VET6</span><span>北京大兴天气由 Open-Meteo 提供 · 更新时间单位为分钟</span></footer>
+<div role="status" id="feedback" hidden></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let busy=false, timer, left=0, stamp=0, paired=false;
+for(let n=0;n<16;n++)$('mag').add(new Option((n%4*90)+'°'+(n&4?' · 镜像 X':'')+(n&8?' · 反转 Z':''),n));
+function toast(text,error=false){
+  clearTimeout(timer);$('feedback').textContent=text;$('feedback').className=error?'error':'';
+  $('feedback').hidden=false;timer=setTimeout(()=>$('feedback').hidden=true,4200);
+}
+const localTime=ms=>new Date(ms+8*3600000).toISOString().slice(0,19);
+function tick(){
+  if(!paired)return;
+  const secs=Math.max(0,Math.ceil((left-Date.now())/1000));
+  $('badge').textContent=secs?'热点剩余 '+Math.floor(secs/60)+' 分 '+secs%60+' 秒':'热点已到期';
+  $('summary').textContent=stamp?localTime(Date.now()+stamp).replace('T',' '):'等待校时';
+}
+setInterval(tick,1000);
+async function send(action,data={}){
+  if(busy)return;
+  busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{
+    const req=await fetch('/api/',{method:'POST',headers:{'X-Lumi':'1'},body:new URLSearchParams({pin:$('pin').value,action,...data}),cache:'no-store'});
+    const r=await req.json();
+    if(!req.ok||r.error)throw new Error(r.error||'设备未接受本次修改');
+    paired=true;$('gate').hidden=true;$('dashboard').hidden=false;
+    $('greet').textContent=r.name+' 的设置';
+    $('stats').textContent='MPU6050 '+(r.imu?'在线':'离线')+'　'+r.part+' '+r.magstate;
+    $('altinfo').textContent=r.baro+(r.pa?' 测得 '+(r.pa/100).toFixed(1)+' hPa，估算海拔 '+r.alt+' m':' 暂无读数')+'。当前基准 '+(r.ref/100).toFixed(2)+' hPa。';
+    if(action==='read'||action==='profile'){
+      for(const k of ['name','theme','rot','mag','mount','dim','mins'])$(k).value=r[k];
+      $('decl').value=r.decl/10;
+      $('qnh').value=r.qnh?(r.qnh/100).toFixed(2):'';
+    }
+    if(['read','forget','wifi'].includes(action)){
+      $('ssid').value=r.ssid;$('password').value='';$('password').type='password';$('show').textContent='显示';
+    }
+    $('netName').textContent=r.ssid||'暂无';
+    $('rtc').textContent=r.rtc?'硬件 RTC · UTC+8':'软件计时 · 重启后可能需要校时';
+    stamp=r.valid?Date.parse(r.time+'+08:00')-Date.now():0;
+    left=Date.now()+r.left*1000;tick();
+    if(action!=='read')toast(({profile:'已保存设备设置',time:'已同步北京时间',wifi:'已保存网络，关闭热点后连接',forget:'已忘记网络'})[action]);
+  }catch(e){toast(e instanceof TypeError?'连接中断，请确认仍连接设备热点':e.message,true)}
+  finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+$('login').onsubmit=e=>{e.preventDefault();send('read')};
+$('wifi').onsubmit=e=>{
+ e.preventDefault();const ssid=$('ssid').value,password=$('password').value;
+ if(new TextEncoder().encode(ssid).length>32||new TextEncoder().encode(password).length>63)return toast('名称或密码字节数超限',true);
+ if(!password&&!confirm('密码为空，将按开放网络保存。继续吗？'))return;
+ send('wifi',{ssid,password});
+};
+$('profile').onsubmit=e=>{
+ e.preventDefault();const fields={};for(const k of ['name','theme','rot','mag','mount','dim','mins'])fields[k]=$(k).value;
+ fields.qnh=Math.round(100*Number($('qnh').value));
+ fields.decl=Math.round(10*Number($('decl').value));send('profile',fields);
+};
+$('forget').onclick=()=>{if(confirm('忘记设备保存的网络？'))send('forget')};
+$('sync').onclick=()=>send('time',{time:localTime(Date.now())});
+$('show').onclick=()=>{const a=$('password');a.type=a.type==='password'?'text':'password';$('show').textContent=a.type==='password'?'显示':'隐藏'};
+</script>
+</html>
