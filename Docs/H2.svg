@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="558" viewBox="0 0 470 558" role="img" aria-labelledby="title description">
+<title id="title">H2   /   板载 ESP-12F</title><desc id="description">上部 5 排，先找实物的 1 脚标记。竖向短接 3–5 和 4–6。不要横向短接 3–4 或 5–6</desc>
+<rect width="470" height="558" fill="#0a182a" rx="18"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18">
+<text x="24" y="38" fill="#e4ecff" font-weight="700" font-size="23">H2   /   板载 ESP-12F</text>
+<text x="24" y="67" fill="#9db8cd" font-size="16">上部 5 排，先找实物的 1 脚标记</text>
+<rect x="171" y="81" width="128" height="301" rx="15" fill="#122a41" stroke="#2c4961"/>
+<rect x="176" y="143" width="50" height="113" rx="19" fill="#125858" stroke="#55f2d6" stroke-width="3"/>
+<rect x="244" y="143" width="50" height="113" rx="19" fill="#134467" stroke="#76c7ff" stroke-width="3"/>
+<circle cx="201" cy="108" r="17" fill="#0c1a2d" stroke="#90a8be" stroke-width="2"/><text x="201" y="114" text-anchor="middle" fill="#90a8be" font-weight="700">1</text><text x="161" y="114" text-anchor="end" fill="#90a8be">485 TX</text>
+<circle cx="269" cy="108" r="17" fill="#0c1a2d" stroke="#90a8be" stroke-width="2"/><text x="269" y="114" text-anchor="middle" fill="#90a8be" font-weight="700">2</text><text x="309" y="114" text-anchor="start" fill="#90a8be">485 RX</text>
+<circle cx="201" cy="169" r="17" fill="#0c1a2d" stroke="#55f2d6" stroke-width="2"/><text x="201" y="175" text-anchor="middle" fill="#55f2d6" font-weight="700">3</text><text x="161" y="175" text-anchor="end" fill="#55f2d6">PB11 · RX</text>
+<circle cx="269" cy="169" r="17" fill="#0c1a2d" stroke="#76c7ff" stroke-width="2"/><text x="269" y="175" text-anchor="middle" fill="#76c7ff" font-weight="700">4</text><text x="309" y="175" text-anchor="start" fill="#76c7ff">PB10 · TX</text>
+<circle cx="201" cy="230" r="17" fill="#0c1a2d" stroke="#55f2d6" stroke-width="2"/><text x="201" y="236" text-anchor="middle" fill="#55f2d6" font-weight="700">5</text><text x="161" y="236" text-anchor="end" fill="#55f2d6">ESP TXD0</text>
+<circle cx="269" cy="230" r="17" fill="#0c1a2d" stroke="#76c7ff" stroke-width="2"/><text x="269" y="236" text-anchor="middle" fill="#76c7ff" font-weight="700">6</text><text x="309" y="236" text-anchor="start" fill="#76c7ff">ESP RXD0</text>
+<circle cx="201" cy="291" r="17" fill="#0c1a2d" stroke="#90a8be" stroke-width="2"/><text x="201" y="297" text-anchor="middle" fill="#90a8be" font-weight="700">7</text><text x="161" y="297" text-anchor="end" fill="#90a8be">VREF</text>
+<circle cx="269" cy="291" r="17" fill="#0c1a2d" stroke="#90a8be" stroke-width="2"/><text x="269" y="297" text-anchor="middle" fill="#90a8be" font-weight="700">8</text><text x="309" y="297" text-anchor="start" fill="#90a8be">3V3</text>
+<circle cx="201" cy="352" r="17" fill="#0c1a2d" stroke="#90a8be" stroke-width="2"/><text x="201" y="358" text-anchor="middle" fill="#90a8be" font-weight="700">9</text><text x="161" y="358" text-anchor="end" fill="#90a8be">PE14</text>
+<circle cx="269" cy="352" r="17" fill="#0c1a2d" stroke="#90a8be" stroke-width="2"/><text x="269" y="358" text-anchor="middle" fill="#90a8be" font-weight="700">10</text><text x="309" y="358" text-anchor="start" fill="#90a8be">PE15</text>
+<text x="235" y="416" text-anchor="middle" fill="#ffbd75" font-size="17">先移走 1–3 和 2–4 的 485 跳帽</text>
+<text x="235" y="444" text-anchor="middle" fill="#bbd4ed" font-size="16">图中 TX 和 RX 均以各自芯片为准</text>
+<path d="M25 469H445" stroke="#26405b"/>
+<text x="235" y="501" text-anchor="middle" fill="#55f2d6" font-size="18" font-weight="700">竖向短接 3–5 和 4–6</text>
+<text x="235" y="531" text-anchor="middle" fill="#c2d8e8" font-size="16">不要横向短接 3–4 或 5–6</text>
+</g></svg>
