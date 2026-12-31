@@ -1,0 +1,17 @@
+# Keep imported driver headers, generated assets and firmware byte-identical.
+* -text
+*.md text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.bin binary
+*.hex binary
+*.exe binary
+*.ttf binary
+*.png binary
+*.gif binary
+Drivers/** linguist-vendored
+App/font_data.h linguist-generated
+App/portal_gz.h linguist-generated
+App/shell_rom.h linguist-generated
+Firmware/** linguist-generated
+Docs/screens/** linguist-generated

@@ -1,0 +1,55 @@
+# Host verification, ARM objects, local Python environments
+/build/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.o
+*.d
+*.su
+*.elf
+*.axf
+*.map
+*.lst
+*.log
+*.dep
+*.565
+*.bak
+*.tmp
+
+# Keil output and per-user debug state
+/MDK-ARM/LUMI/
+/MDK-ARM/Objects/
+/MDK-ARM/Listings/
+/MDK-ARM/DebugConfig/
+/MDK-ARM/RTE/
+*.uvguix*
+*.uvoptx
+*.uvgui*
+*.uvopt
+*.uvprojx.bak
+*.scvd
+*.dbgconf
+*.build_log.htm
+*.htm
+
+# Keep only the intentional release artifacts
+*.exe
+*.hex
+*.bin
+!/Firmware/LUMI.hex
+!/Firmware/LUMI.bin
+!/Simulator/LUMI_Simulator.exe
+
+# IDE and local configuration
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
