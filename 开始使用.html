@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMI 桌面伙伴 · 接线与使用</title>
+<style>
+:root{color-scheme:dark;--line:#28415c;--blue:#90ccff;--cyan:#57f6d4;--warm:#ffc08c}
+*{box-sizing:border-box}body{margin:0;background:#060e19;color:#dcebf8;font:16px/1.77 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1032px;padding:0 24px 44px;margin:auto}header{display:flex;gap:22px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:20px 0}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--cyan)}
+header a{text-decoration:none}header nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+strong,header b{color:white}header b{letter-spacing:5px;color:var(--cyan);font-size:21px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,47px);letter-spacing:1px;line-height:1.25;margin:14px 0 18px}
+h2{font-size:25px;margin-bottom:18px;line-height:1.45}h2 i{font:16px Consolas,monospace;color:var(--cyan);padding-right:14px}
+h3{font-size:18px;color:white;margin-bottom:7px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:center;background:radial-gradient(ellipse at 85% 40%,#11283c55,transparent 50%)}
+img{max-width:100%;display:block}figure{margin:0}figcaption,.note,footer{font-size:14px;color:#a3bbd1;margin-top:10px}
+.hero img{border-radius:15px;outline:1px solid #25546d;box-shadow:0 10px 70px #27b6fa15}
+.tag{color:var(--cyan);font:600 14px/1.4 Consolas,"Microsoft YaHei",monospace;letter-spacing:1.2px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.links a,button{border-radius:9px;padding:9px 15px;text-decoration:none;color:#e8f5ff;background:#142a44;border:1px solid #305373;font-size:14px;font-weight:600;cursor:pointer}.links a:first-child,button:hover{color:#081627;background:var(--cyan);border-color:var(--cyan)}
+.links a:hover{outline:2px solid white}p+p{margin-top:12px}ul,ol{padding-left:1.45em;margin:8px 0}li+li{margin-top:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}.box{padding:20px;background:#0a182a;border:1px solid #1b364f;border-radius:14px}.box p{font-size:15px}
+.alert{margin-top:18px;border-left:3px solid var(--warm);padding:8px 16px;background:#252332;color:#fae4cc}
+.screen{width:100%;max-width:1000px;margin:15px auto 0}code{color:#9ff2e0;font:15px Consolas,monospace;overflow-wrap:anywhere}
+.calc{display:flex;align-items:end;gap:14px;flex-wrap:wrap;padding:18px 20px;margin:18px 0 12px;background:#0b1d2e;border-radius:14px}
+label{display:block;color:#afc8d9;font-size:14px;flex:1;min-width:140px}input{font:19px Consolas,monospace;display:block;margin:4px 0 0;width:100%;padding:9px 10px;border-radius:6px;background:#071322;color:white;border:1px solid var(--line)}
+output{font-weight:700;font-size:24px;color:var(--cyan);min-width:117px;line-height:44px}button{height:44px}
+footer{padding-top:14px}footer a{margin-right:12px}
+@media(max-width:710px){main{padding:0 16px 25px}.cols{grid-template-columns:1fr;gap:14px}.hero{grid-template-columns:1fr;gap:24px}.hero figure{justify-self:center}section{padding:25px 0}header{flex-wrap:wrap;gap:8px}.calc{display:grid;grid-template-columns:1fr 1fr}label{min-width:0}.links a{padding:8px 11px}.box{padding:16px}}
+@media print{body{color:#111;background:white;font-size:11pt}h1,h2,h3,strong,p,.note,figcaption,footer,.tag,header b,h2 i,label,code,a{color:#111}.box,.alert,.calc{background:white;color:#111}header nav,button,.links{display:none}img,.box,.calc,li{break-inside:avoid}section{padding:15px 0}h2,h3{break-after:avoid}.hero{grid-template-columns:1fr 160px}input,output{color:#111;background:white}}
+</style></head><body><main>
+<header><b>LUMI</b><nav><a href="#sensor">罗盘与海拔</a><a href="#wire">接线图</a><a href="#install">烧录和触摸</a><a href="#net">无线设置</a><a href="#help">排查</a></nav></header>
+<section class="hero"><div><p class="tag">STM32G474VET6 &nbsp; / &nbsp; ST-12 &nbsp; / &nbsp; 2.8″</p>
+<h1>桌面伙伴使用指南</h1>
+<p>轻点 LUMI 打招呼，长按喂食。向左右滑动可切换伙伴、罗盘、水平、网络和设置。点时钟校时，点天气卡片看大兴天气，点水平仪下方的气压条校准海拔。</p>
+<div class="links"><a href="Firmware/LUMI.hex" download>固件 HEX</a><a href="MDK-ARM/LUMI.uvprojx">Keil 工程</a><a href="Simulator/LUMI_Simulator.exe" download>Windows 模拟器</a><a href="README.md">开发说明</a></div>
+<p class="note">这是本地说明页。修改板上的设置请先连接设备热点。</p></div>
+<figure><img src="Docs/screens/home-240x320.png" width="240" height="320" alt="LUMI 桌面时钟和大兴天气"><figcaption>固件界面预览 · 示例数据</figcaption></figure></section>
+<section id="sensor"><h2><i>01</i>查看传感器与校准海拔</h2>
+<p>这块 GY-87 实测地址为 <code>2C 68 77</code>，依次对应 <strong>QMC5883P</strong>、MPU6050 和 BMP180。资料封面标的是 QMC5883L，实际安装的 P 版有不同的地址和寄存器。新版上电自动识别。</p>
+<figure><a href="Docs/sensors.png"><img class="screen" src="Docs/sensors.png" alt="硬件状态、诊断、水平仪以及气压测高"></a><figcaption>点图放大。诊断页的数字为模拟示例，实际磁场和气压会变化。</figcaption></figure>
+<div class="cols" style="margin-top:18px"><div class="box"><h3>先做磁场校准</h3>
+<p>在「设置 → 硬件状态 → 传感器诊断」确认采样次数上升，然后在「罗盘 → 校准」按提示缓慢绕三个轴转动约 30 秒。远离磁铁、扬声器和铁桌。将屏幕平放，红针和角度表示屏幕顶边的磁航向。</p>
+<p>在已知水平面上点「水平 → 设为水平」。若板子竖起来时画面方向不对，先在电脑设置里修正模块的 +Y 方向，再调平。</p></div>
+<div class="box"><h3>再选一个海拔基准</h3>
+<p><strong>自动</strong> 在大兴区使用时，连上 Wi-Fi 并刷新天气。点「水平 → 气压条 → 自动基准」，确认来源为「大兴天气」。两小时内未获取有效数据时，回退到 1013.25 hPa。</p>
+<p><strong>手动</strong> 已知当地海拔时，在「气压测高」点 ±10、±1 调整米数，点「按此校准」。也可在电脑端填写实时海平面气压。手动基准会保留，天气变化时需要重新校准。</p></div></div>
+<h3 style="margin-top:22px">同一气压为什么会显示不同海拔？</h3>
+<p>实测气压约 1022.52 hPa。用标准气压时估算约 −77 m，换成当时大兴的 1025.30 hPa 时约 23 m。下面可以用屏幕和天气资料上的读数试算，结果只在此页面更新。</p>
+<div class="calc"><label>本机气压 / hPa<input id="pa" type="number" step="0.01" min="300" max="1100" value="1022.52"></label><label>海平面气压 / hPa<input id="ref" type="number" step="0.01" min="850" max="1100" value="1025.30"></label>
+<button type="button" id="standard">标准气压</button><button type="button" id="example">当时大兴</button><output id="result" for="pa ref" aria-live="polite">约 23 m</output></div>
+<p class="note">1025.30 hPa 是这次测试的天气数据，不能长期沿用。气压测高受天气、楼层及气流影响，仅供参考。不要堵住气压计的通气孔。</p></section>
+<section id="wire"><h2><i>02</i>连接 GY-87 和板载 Wi-Fi</h2>
+<p>先断电，核对排针的 1 脚和信号名。图示按原理图的针号排列，左边为奇数，右边为偶数。触摸屏按原方向装在 H3 上。</p>
+<div class="cols" style="margin-top:18px"><img src="Docs/H1.svg" alt="H1 第 39 脚 PB6 接 SCL，第 40 脚 PB7 接 SDA，47 脚接地"><img src="Docs/H2.svg" alt="H2 竖向短接 3 到 5 和 4 到 6"></div>
+<p class="alert">只向确认支持 3.3 V 输入的模块电源脚供电。不要向稳压器输出端反向供电。SCL 和 SDA 上拉到 3.3 V，不能上拉到 5 V。没有板载上拉时才需各补一只 4.7 kΩ。传感器共用总线，INT、DRDY 等脚可留空。</p>
+<p>建议将模块平行固定在屏幕后方，MPU 的 +X 朝原生竖屏右侧、+Y 朝上。装好外壳以后再校准。接好后可以断开调试器，独立供电检查启动。</p></section>
+<section id="install"><h2><i>03</i>下载固件与首次触摸</h2>
+<ol><li>需要保留原应用时先备份。使用兼容 SWD 调试器连接 CN1，1 为 SWCLK，2 为 SWDIO，3 为 GND，4 为 3V3。按调试器说明接参考电压，避免两个电源同时给板子供电。</li>
+<li>直接选择 <code>Firmware/LUMI.hex</code> 下载、校验。使用 BIN 时起始地址为 <code>0x08000000</code>。使用 Keil 时打开 <code>MDK-ARM/LUMI.uvprojx</code>，执行 Rebuild，再按自己的调试器配置下载。</li>
+<li>升级请按页擦除，保留 <code>0x0807E000–0x0807FFFF</code>。全片擦除会清空触摸、网络、方向和气压基准等设置。</li>
+<li>首次触摸后松手，依次点击四角和中心圆点，每点按稳再抬笔。长按 K1 可重做五点校准，短按 K1 切页。短按 K2 返回，长按 K2 开关热点。正常启动时放开 WKUP。</li></ol>
+<p><a href="Docs/portrait.png">查看竖屏界面</a>　<a href="Docs/landscape.png">查看横屏界面</a>　<a href="Docs/TESTS.md">查看实测与仿真记录</a></p></section>
+<section id="net"><h2><i>04</i>联网、校时与电脑设置</h2>
+<div class="cols"><div class="box"><h3>连接家庭网络</h3><p>点「网络」选择 2.4 GHz Wi-Fi，输入密码并点「连接」。隐藏网络可「手输」，中文名称也可以在电脑端设置。连接后自动同步北京时间、更新大兴天气和海平面气压。</p>
+<p>点主页天气卡片，再点「刷新天气」可手动更新。设备断网时会标注缓存。RTC 断电走时需要备份供电。</p></div>
+<div class="box"><h3>电脑连接设备热点</h3><p>打开「设置 → 开启热点」，连接屏幕上的 LUMI-XXXX 网络并输入临时密码。提示无互联网时保持连接。浏览器打开 <a href="http://192.168.4.1/">http://192.168.4.1/</a>，输入屏幕上的六位配对码。</p><p>电脑端可设置外观、安装方向、海平面气压、时间和网络。点「关闭热点」恢复家庭网络。热点最多开启 10 分钟。</p></div></div>
+<p class="note">热点仅供可信环境使用。配置页面使用本地 HTTP，设备内部 Flash 中的网络资料以明文存储。天气请求优先尝试 SSL，旧版 AT 可回退到 HTTP 获取公开天气数据。详见开发说明。</p></section>
+<section id="help"><h2><i>05</i>遇到问题时</h2>
+<ul><li><strong>看不到传感器诊断</strong>　确认打开的是更新后的工程，重新全部编译。先前的 Keil 输出可能仍是旧版。</li>
+<li><strong>水平仪正常，罗盘无读数</strong>　点「罗盘 → 诊断 → 重新检测」。对本次实物应显示 2C、ID 80，旁路 6A=00、37=02。显示 AUX 时以磁力计详情和采样计数为准。若显示超量程，请移走磁铁。</li>
+<li><strong>海拔为负</strong>　先看气压条的来源。显示「标准气压」时联网刷新天气，或用当地已知海拔校准。若气压显示空值，查看诊断页是否有 77 和 BMP180 的 ID 55。</li>
+<li><strong>无线页提示无 AT 响应</strong>　检查 H2 和 ESP-12F 固件。板上串口用 GPIO1 / GPIO3，无硬件流控。使用 115200 8N1 的 USART1 日志确认。STM32 应用不包含 ESP8266 的 AT 固件。</li>
+<li><strong>模拟器操作</strong>　鼠标模拟触摸，方向键调倾角，Q / E 改航向，R 转屏，空格喂食，M / I 切换模拟传感器。请勿输入真实密码。</li></ul></section>
+<footer><a href="https://open-meteo.com/en/docs">Open-Meteo 天气数据</a><a href="https://www.qstcorp.com/upload/pdf/202512/13-52-19%20QMC5883P%20Datasheet%20Rev.E.pdf">QST QMC5883P</a><a href="https://www.mouser.com/datasheet/2/783/BST-BMP180-DS000-1509579.pdf">Bosch BMP180</a><a href="https://docs.espressif.com/projects/esp-at/en/release-v2.2.0.0_esp8266/Compile_and_Develop/How_to_set_AT_port_pin.html">ESP-AT 串口引脚</a></footer>
+</main><script>
+const byId=id=>document.getElementById(id);
+const pa=byId('pa'),ref=byId('ref'),out=byId('result');
+function estimate(){
+ const p=pa.valueAsNumber,q=ref.valueAsNumber;
+ out.value=p>=300&&p<=1100&&q>=850&&q<=1100?'约 '+Math.round(44330*(1-Math.pow(p/q,1/5.255)))+' m':'请核对气压';
+}
+pa.oninput=ref.oninput=estimate;
+byId('standard').onclick=()=>{ref.value='1013.25';estimate()};
+byId('example').onclick=()=>{ref.value='1025.30';estimate()};
+estimate();
+</script></body></html>
